@@ -14,6 +14,7 @@
 
   var I18N = {
     ru: {
+      'theme.auto': 'Как в системе', 'theme.dark': 'Тёмная', 'theme.light': 'Светлая',
       'title.index': 'lsync — свой сервер синхронизации для Lampa',
       'title.versions': 'Версии — lsync',
       'nav.features': 'Возможности', 'nav.install': 'Установка', 'nav.how': 'Как это работает',
@@ -80,6 +81,7 @@
       'v.win': 'Windows', 'v.unix': 'macOS · Linux', 'v.nas': 'QNAP · Umbrel · Docker', 'v.mac': 'macOS', 'v.lin': 'Linux'
     },
     en: {
+      'theme.auto': 'System', 'theme.dark': 'Dark', 'theme.light': 'Light',
       'title.index': 'lsync — your own sync server for Lampa',
       'title.versions': 'Releases — lsync',
       'nav.features': 'Features', 'nav.install': 'Install', 'nav.how': 'How it works',
@@ -355,7 +357,28 @@
     });
   }
 
+  // ─── тема: как в системе / тёмная / светлая (lsync_theme, как в веб-админке) ───
+  function applyTheme() {
+    var t = 'auto';
+    try { t = localStorage.getItem('lsync_theme') || 'auto'; } catch (e) {}
+    var eff = t === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : t;
+    document.documentElement.setAttribute('data-theme', eff);
+    var b = document.querySelectorAll('[data-theme-set]');
+    for (var i = 0; i < b.length; i++) b[i].classList.toggle('on', b[i].getAttribute('data-theme-set') === t);
+  }
+
+  function setupTheme() {
+    var b = document.querySelectorAll('[data-theme-set]');
+    for (var i = 0; i < b.length; i++) {
+      b[i].addEventListener('click', function () { store('lsync_theme', this.getAttribute('data-theme-set')); applyTheme(); });
+    }
+    var mq = matchMedia('(prefers-color-scheme: light)');
+    if (mq.addEventListener) mq.addEventListener('change', applyTheme);
+    applyTheme();
+  }
+
   function setup() {
+    setupTheme();
     setupLoaderCard();
     var i, btns = document.querySelectorAll('.lang button');
     for (i = 0; i < btns.length; i++) {
