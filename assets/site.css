@@ -79,7 +79,7 @@ code { background: var(--code); border: 1px solid var(--line); border-radius: 6p
     radial-gradient(640px 280px at 50% 0, var(--glow), transparent 70%),
     radial-gradient(520px 240px at 82% 30%, rgba(56, 189, 248, .12), transparent 70%);
 }
-.hero-logo { width: 88px; height: 88px; margin: 0 auto 18px; display: block; filter: drop-shadow(0 10px 30px var(--glow)); }
+.hero-logo { width: 140px; height: 140px; margin: 0 auto 18px; display: block; filter: drop-shadow(0 10px 30px var(--glow)); }
 .hero h1 {
   font-size: clamp(44px, 9vw, 72px); line-height: 1.05; margin: 0 0 12px; letter-spacing: -1.5px;
   background: linear-gradient(135deg, var(--head) 30%, var(--h1)); -webkit-background-clip: text; background-clip: text; color: transparent;
