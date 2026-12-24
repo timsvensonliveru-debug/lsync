@@ -1,16 +1,19 @@
 <div align="center">
 
+<a href="https://timsvensonliveru-debug.github.io/lsync/"><img alt="lsync logo" src="assets/logo-full.svg" width="180"></a>
+
 # lsync
 
-**Self-hosted sync server for Lampa**
+**Your own sync server for Lampa**
 
-Favorites, timestamps, settings, and plugins — the same on your TV, phone, and browser.
-Your data, kept at home — not on someone else's server.
+Favorites, watch progress, settings and plugins stay the same on your TV, phone and browser.<br>
+Your data lives at home, not on someone else's server.
 
-[Install](#install)  ·  [How it works](#how-it-works)  ·  [Security](#security)  ·  [All releases](../../releases)
-
+[![Latest release](https://img.shields.io/github/v/release/timsvensonliveru-debug/lsync?label=release&color=7c5cff)](https://github.com/timsvensonliveru-debug/lsync/releases/latest)
 ![Status](https://img.shields.io/badge/status-beta-orange)
 ![Languages](https://img.shields.io/badge/languages-English%20%C2%B7%20Russian-555555)
+
+**[Website](https://timsvensonliveru-debug.github.io/lsync/)** · [Install](#install) · [How it works](#how-it-works) · [Security](#security) · [Releases](https://timsvensonliveru-debug.github.io/lsync/versions.html)
 
 </div>
 
@@ -20,24 +23,25 @@ Your data, kept at home — not on someone else's server.
 
 | | |
 |---|---|
-| 💾 **Backups** | Device settings and the whole database backed up to your Telegram |
-| ⚙️ **Settings** | Interface, parser, TorrServer — grouped, and you choose what to sync |
-| 🧩 **Plugins** | One shared list for the whole family; each profile keeps its own enabled set |
-| 👨‍👩‍👧 **Profiles** | A profile for every family member; a kids' profile without the extra history |
-| ⭐ **Favorites** | Bookmarks, Likes, Watch Later, and your own categories — on every device |
-| ⏱ **Timestamps** | Start a movie on the TV, pick it up on your phone right where you left off |
-| 📺 **Remote control** | Works with a TV remote, a mouse, and touch |
+| ⭐ **Favorites** | Bookmarks, Likes, Watch later and your own categories — on every device |
+| ⏱ **Watch progress** | Start a movie on the TV and finish it on your phone right where you stopped |
+| ⚙️ **Settings** | Interface, parser, TorrServer — in groups. You decide what syncs |
+| 🧩 **Plugins** | One list for the whole family; each profile has its own set turned on |
+| 👨‍👩‍👧 **Profiles** | A profile for everyone. The kids' profile has a simpler menu and a PIN to leave it |
+| 💾 **Backups** | Device settings and the whole database go to your Telegram |
+| 📺 **Remote control** | Works with a TV remote, a mouse and touch |
+| 🌍 **At home and away** | On your home network and over the internet: a permanent Tailscale address, no port forwarding |
 
-Works on your home network and over the internet (a permanent address via Tailscale — no port forwarding).
 The interface is in English and Russian and follows your Lampa language.
 
 ## Install
 
-The links always lead to the latest version:
+You install the server once — on a computer, NAS or mini server that is usually on.
+The links always point to the latest version.
 
-|  Download | How to install |
+| Download | How to install |
 |---|---|
-| <a href="https://github.com/timsvensonliveru-debug/lsync/releases/latest/download/lampa-sync-windows.exe"><img alt="Download for Windows" src="assets/download-windows.svg" width="440"></a> | Run it and follow the wizard |
+| <a href="https://github.com/timsvensonliveru-debug/lsync/releases/latest/download/lampa-sync-windows.exe"><img alt="Download for Windows" src="assets/download-windows.svg" width="440"></a> | Run it and follow the wizard. If a server is already installed, the wizard finds and updates it |
 | <a href="https://github.com/timsvensonliveru-debug/lsync/releases/latest/download/lampa-sync-macos.zip"><img alt="Download for macOS" src="assets/download-macos.svg" width="440"></a> | Unzip to `~/lampa-sync`, then in a terminal: `sh install.sh` |
 | <a href="https://github.com/timsvensonliveru-debug/lsync/releases/latest/download/lampa-sync-linux.zip"><img alt="Download for Linux" src="assets/download-linux.svg" width="440"></a> | Unzip to `~/lampa-sync`, then in a terminal: `sh install.sh` |
 | <a href="https://github.com/timsvensonliveru-debug/lsync/releases/latest/download/lampa-sync-qnap-umbrel-docker.zip"><img alt="Download for QNAP · Umbrel · Docker" src="assets/download-qnap-umbrel-docker.svg" width="440"></a> | Instructions inside; image `ghcr.io/timsvensonliveru-debug/lampa-sync` |
@@ -52,17 +56,17 @@ The server updates itself (at night) — and only installs versions signed by th
 ```text
   TV / phone / browser                      Your home server
   ┌──────────────────────┐                 ┌───────────────────────────────┐
-  │ Lampa + lsync loader │ ◄── https ────► │ lsync: favorites, timestamps, │
+  │ Lampa + mini-plugin  │ ◄── https ────► │ lsync: favorites, progress,   │
   │                      │                 │ settings, plugins             │
   └──────────────────────┘                 │ web admin · Telegram bot      │
                                            └───────────────────────────────┘
 ```
 
-- **Loader** — a tiny plugin you add to Lampa. It signs in to your server and receives the main part from it,
-  signed by the author.
+- **Mini-plugin** — a small Lampa plugin. On its own it only backs up your settings and restores them via your
+  Telegram. With a server, it signs in to it and gets the main part, signed by the author.
 - **Server** — yours: on a PC, a NAS, or a mini server. Without it Lampa works as usual; changes are delivered
   once the server is reachable again.
-- **Telegram** — optional: the bot approves device sign-ins and drops a daily database backup into your group.
+- **Telegram** — optional: the bot approves new devices and sends a daily database backup to your group.
 
 ## Security
 
