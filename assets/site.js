@@ -35,6 +35,10 @@
       'f.bk.t': 'Резервные копии', 'f.bk.d': 'Настройки устройств и вся база — в ваш Telegram.',
       'f.rc.t': 'Пульт', 'f.rc.d': 'Работает с пультом телевизора, мышью и касанием.',
       'f.net.t': 'Дома и в дороге', 'f.net.d': 'В домашней сети и через интернет: постоянный адрес через Tailscale, без проброса портов.',
+      'f.mini.t': 'Управление в Telegram', 'f.mini.d': 'Мини-приложение в вашем боте — та же админка в телефоне: впустить устройство, настроить профили и плагины, ' +
+        'отправить копию, обновить сервер. Доступно только владельцу и администраторам группы семьи.',
+      'f.host.t': 'Хостинг для друзей', 'f.host.d': 'Нет своего сервера у друзей? Добавьте их семью на свой ПК, до 10 семей: у каждой свой бот, своя группа и свои данные. ' +
+        'Друг подключается по QR-коду или ссылке.',
       'i.title': 'Установка', 'i.sub': 'Сервер ставится один раз — на компьютер, NAS или мини-сервер, который обычно включён.',
       'i.win.1': 'Скачайте <a href="' + DL + FILES.windows + '">lampa-sync-windows.exe</a>.',
       'i.win.2': 'Запустите его и следуйте мастеру. Если сервер уже стоит, мастер найдёт его и обновит.',
@@ -51,17 +55,17 @@
       'i.update': 'Сервер обновляется сам, по ночам, и ставит только версии, подписанные автором.',
       'h.title': 'Как это работает', 'h.sub': 'Lampa на ваших устройствах разговаривает с вашим же сервером — больше ни с кем.',
       'h.dev.t': 'Телевизор · телефон · браузер', 'h.dev.d': 'Lampa и мини-плагин lsync',
-      'h.srv.t': 'Ваш домашний сервер', 'h.srv.d': 'Избранное, таймкоды, настройки, плагины. Веб-админка и Telegram-бот',
+      'h.srv.t': 'Ваш домашний сервер', 'h.srv.d': 'Избранное, таймкоды, настройки, плагины. Веб-админка, Telegram-бот и мини-приложение',
       'h.l1': '<b>Мини-плагин</b> — маленький плагин для Lampa. Сам по себе он только делает резервную копию настроек и ' +
         'восстанавливает её через ваш Telegram, а ещё содержит инструкцию по установке своего сервера синхронизации. ' +
         'С сервером — входит на него и получает основную часть, подписанную автором.',
       'h.l2': '<b>Сервер</b> — ваш. Без него Lampa работает как обычно, а изменения дойдут, когда сервер снова будет доступен.',
-      'h.l3': '<b>Telegram</b> — по желанию: бот подтверждает вход новых устройств и раз в сутки присылает копию базы в вашу группу.',
+      'h.l3': '<b>Telegram</b> — по желанию: бот подтверждает вход новых устройств и раз в сутки присылает копию базы в вашу группу, а сервером можно управлять из мини-приложения.',
       's.title': 'Безопасность',
       's.l1': 'Данные хранятся только на вашем сервере. Сторонних серверов нет.',
       's.l2': 'Код, который получает Lampa, и каждое обновление сервера подписаны автором и проверяются перед запуском — подменить их не получится.',
       's.l3': 'Вход в Telegram (резервные копии, настройка бота) — только на время операции.',
-      's.l4': 'Веб-админка открывается только на самом сервере или из вашей домашней сети.',
+      's.l4': 'Веб-админка открывается только на самом сервере или из вашей домашней сети, мини-приложение в Telegram — только у владельца и администраторов группы.',
       'foot.note': 'lsync — независимый проект, не связан с авторами Lampa и CUB.',
       'fbd.title': 'Обратная связь',
       'fbd.sub': 'Обращения принимаются на GitHub (нужен аккаунт). Укажите платформу, версию (видна в веб-админке) и что произошло.',
@@ -102,6 +106,10 @@
       'f.bk.t': 'Backups', 'f.bk.d': 'Device settings and the whole database go to your Telegram.',
       'f.rc.t': 'Remote control', 'f.rc.d': 'Works with a TV remote, a mouse and touch.',
       'f.net.t': 'At home and away', 'f.net.d': 'On your home network and over the internet: a permanent Tailscale address, no port forwarding.',
+      'f.mini.t': 'Manage it in Telegram', 'f.mini.d': 'A mini app in your bot — the same admin on your phone: let a device in, set up profiles and plugins, ' +
+        'send a backup, update the server. Only for the owner and the family group admins.',
+      'f.host.t': 'Hosting for friends', 'f.host.d': 'Friends have no server of their own? Add their family to your PC, up to 10 families: each has its own bot, group and data. ' +
+        'A friend connects with a QR code or a link.',
       'i.title': 'Install', 'i.sub': 'You install the server once — on a computer, NAS or mini server that is usually on.',
       'i.win.1': 'Download <a href="' + DL + FILES.windows + '">lampa-sync-windows.exe</a>.',
       'i.win.2': 'Run it and follow the wizard. If a server is already installed, the wizard finds and updates it.',
@@ -118,17 +126,17 @@
       'i.update': 'The server updates itself at night and installs only versions signed by the author.',
       'h.title': 'How it works', 'h.sub': 'Lampa on your devices talks to your own server — and nobody else.',
       'h.dev.t': 'TV · phone · browser', 'h.dev.d': 'Lampa and the lsync mini-plugin',
-      'h.srv.t': 'Your home server', 'h.srv.d': 'Favorites, watch progress, settings, plugins. Web admin and Telegram bot',
+      'h.srv.t': 'Your home server', 'h.srv.d': 'Favorites, watch progress, settings, plugins. Web admin, Telegram bot and mini app',
       'h.l1': '<b>Mini-plugin</b> — a small Lampa plugin. On its own it only backs up your settings and restores them ' +
         'via your Telegram, and it includes instructions for installing your own sync server. With a server, it signs ' +
         'in to it and gets the main part, signed by the author.',
       'h.l2': '<b>Server</b> — yours. Without it Lampa works as usual, and changes arrive once the server is reachable again.',
-      'h.l3': '<b>Telegram</b> — optional: the bot approves new devices and sends a daily database backup to your group.',
+      'h.l3': '<b>Telegram</b> — optional: the bot approves new devices and sends a daily database backup to your group, and you can manage the server from a mini app.',
       's.title': 'Security',
       's.l1': 'Your data is stored only on your server. No third-party servers.',
       's.l2': 'The code Lampa receives and every server update are signed by the author and checked before they run — they can\'t be swapped.',
       's.l3': 'Telegram sign-in (backups, bot setup) lasts only as long as the operation.',
-      's.l4': 'The web admin opens only on the server itself or from your home network.',
+      's.l4': 'The web admin opens only on the server itself or from your home network; the Telegram mini app — only for the owner and the group admins.',
       'foot.note': 'lsync is an independent project, not affiliated with the authors of Lampa or CUB.',
       'fbd.title': 'Feedback',
       'fbd.sub': 'Feedback goes to GitHub (an account is required). Include your platform, the version (shown in the web admin) and what happened.',

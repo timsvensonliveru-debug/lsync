@@ -31,6 +31,8 @@ Your data lives at home, not on someone else's server.
 | 💾 **Backups** | Device settings and the whole database go to your Telegram |
 | 📺 **Remote control** | Works with a TV remote, a mouse and touch |
 | 🌍 **At home and away** | On your home network and over the internet: a permanent Tailscale address, no port forwarding |
+| 📱 **Manage it in Telegram** | A mini app in your bot — the same admin on your phone, only for the owner and the family group admins |
+| 🏠 **Hosting for friends** | Add friends' families to your PC, up to 10: each has its own bot, group and data |
 
 The interface is in English and Russian and follows your Lampa language.
 
@@ -66,7 +68,8 @@ The server updates itself (at night) — and only installs versions signed by th
   Telegram. With a server, it signs in to it and gets the main part, signed by the author.
 - **Server** — yours: on a PC, a NAS, or a mini server. Without it Lampa works as usual; changes are delivered
   once the server is reachable again.
-- **Telegram** — optional: the bot approves new devices and sends a daily database backup to your group.
+- **Telegram** — optional: the bot approves new devices and sends a daily database backup to your group,
+  and you can manage the server from a mini app.
 
 ## Security
 
@@ -75,6 +78,7 @@ The server updates itself (at night) — and only installs versions signed by th
   on every start and before every update — they can't be swapped out, even through a compromised server or release.
 - Signing in to Telegram (backups, bot setup) happens only for the duration of the operation, then it signs out.
 - The web admin opens only on the server itself (or from your home network on a NAS) and only with its key.
+- The Telegram mini app works only for the owner and the family group admins.
 
 ## Status & feedback
 
